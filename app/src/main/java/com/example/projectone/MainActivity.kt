@@ -64,7 +64,7 @@ fun LoginScreen() {
                     val intent = Intent(context, HomeActivity::class.java)
                     context.startActivity(intent)
                 },
-                enabled = (password.trim().isNotEmpty() && username.trim().isNotEmpty()),
+                enabled = (password.replace(" ", "").length >= 8 && username.replace(" ", "").length >= 5),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Login")

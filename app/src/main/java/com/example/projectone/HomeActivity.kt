@@ -1,5 +1,6 @@
 package com.example.projectone
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -28,6 +29,13 @@ fun HomeScreen() {
     val context = LocalContext.current
     var searchTerm by remember { mutableStateOf("") }
     var showError by remember { mutableStateOf(false) }
+    
+    val sharedPrefs = context.getSharedPreferences("news_prefs", Context.MODE_PRIVATE)
+    
+    LaunchedEffect(Unit) {
+        val savedSearchTerm = sharedPrefs.getString("search_term", "") ?: ""
+        searchTerm = savedSearchTerm
+    }
 
     Column(
         modifier = Modifier
@@ -44,6 +52,7 @@ fun HomeScreen() {
             onValueChange = {
                 searchTerm = it
                 showError = false
+                sharedPrefs.edit().putString("search_term", it).apply()
             },
             label = { Text("Search Term") },
             modifier = Modifier
@@ -89,7 +98,10 @@ fun HomeScreen() {
         )
 
         Button(
-            onClick = { /* Nav button towards map */ },
+            onClick = {
+                val intent = Intent(context, MapsActivity::class.java)
+                context.startActivity(intent)
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 8.dp)
@@ -98,7 +110,10 @@ fun HomeScreen() {
         }
 
         Button(
-            onClick = { /* Nav to the top headlines view */ },
+            onClick = {
+                val intent = Intent(context, TopHeadlinesActivity::class.java)
+                context.startActivity(intent)
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Top Headlines")
